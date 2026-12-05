@@ -9,10 +9,17 @@ const PORT = 8000;
 app.use(express.urlencoded({ extended: false }));
 
 app.use((req, res, next) => {
-console.log("hello from middleware1");
-return res.json({ msg: "hello from middleware1" });
-
+  console.log("hello from middleware1");
+  next();
 });
+
+app.use((req, res, next) => {
+  console.log("hello from middleware2");
+  return res.end("hey");
+  next();
+});
+
+
 
 // Routes
 app.get("/users", (req, res) => {
