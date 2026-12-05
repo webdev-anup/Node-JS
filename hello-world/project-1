@@ -9,17 +9,18 @@ const PORT = 8000;
 app.use(express.urlencoded({ extended: false }));
 
 app.use((req, res, next) => {
+  fs.appendFile(
+    "log.txt",
+    `${Date.now()}: ${req.method}: ${req.path}\n`,
+    (err) => {
+      if (err) {
+        console.error("Error writing to log file:", err);
+      }
+    },
+  );
   console.log("hello from middleware1");
   next();
 });
-
-app.use((req, res, next) => {
-  console.log("hello from middleware2");
-  return res.end("hey");
-  next();
-});
-
-
 
 // Routes
 app.get("/users", (req, res) => {
@@ -32,6 +33,7 @@ app.get("/users", (req, res) => {
 
 // REST API
 app.get("/api/users", (req, res) => {
+  console.log("i am in get route", req.myUserName);
   return res.json(users);
 });
 
