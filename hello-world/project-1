@@ -33,7 +33,8 @@ app.get("/users", (req, res) => {
 
 // REST API
 app.get("/api/users", (req, res) => {
-  console.log("i am in get route", req.myUserName);
+  res.setHeader("X-MyName", "Anup Patwa"); // custom header
+  // always add X to custom headers
   return res.json(users);
 });
 
