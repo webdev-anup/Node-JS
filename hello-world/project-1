@@ -1,9 +1,43 @@
 const express = require("express");
 const fs = require("fs");
+const mongoose = require("mongoose");
+
 const users = require("./MOCK_DATA.json");
+const { type } = require("os");
 
 const app = express();
 const PORT = 8000;
+
+// connections
+mongoose.connect("mongodb://localhost:27017/youtube1", {
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+});
+// schemas
+const userSchemas = mongoose.Schema({
+  first_name: {
+    type: String,
+    required: true
+  },
+  last_name: {
+    type: String,
+    required: true
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  job_title: {
+    type: String,
+    required: true
+  },
+  gender: {
+    type: String,
+    required: true
+  }
+});
+const User = mongoose.model("User", userSchemas);
 
 // Middleware
 app.use(express.urlencoded({ extended: false }));
